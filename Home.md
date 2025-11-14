@@ -2,7 +2,7 @@ This project builds on a selection of the published datasets of the early Encycl
 
 The scope of this exploratory project was for KDL to:
 - familiarise itself with the dataset (7th and 9th editions of the Encyclopedia Britannica);
-- experiment various computational linguistic methods (e.g. taxonomic classification, zero-shot classification, semantic topic modelling, semantic classification) and tools to assess their usefulness, limitations and potentials with respect to some research hypotheses around trends and shifts in the historical evolution of knowledge domains as represented in the Encyclopedia entries from cultural and linguistic perspectives;
+- experiment various computational linguistic methods (e.g. taxonomic classification, zero-shot classification, semantic topic modelling, semantic classification) and tools to assess their usefulness, limitations and potentials with respect to some research hypotheses around trends and shifts in the historical evolution of knowledge domains as represented in the Encyclopedia entries from cultural and linguistic perspectives (see the [classification methods](https://github.com/kingsdigitallab/eb-pre/wiki/Classification-methods) we explored);
 - identity the most promising classifier (a semantic search approach was selected);
 - develop prototype interfaces to manually review the quality of the resulting clusters and assist project partners with uncovering the contemporary organisation of knowledge rather than imposing modern constructs and prior knowledge. 
 
