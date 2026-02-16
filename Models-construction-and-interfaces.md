@@ -30,9 +30,9 @@ The model also contains an <strong>index</strong> mapping word types and
 entry headings or titles (i.e. index <strong>keys</strong>) to their
 respective vectors. As a convention in our index, the keys for words are
 always in lowercase and keys for entry titles in uppercase.</p></td>
-<td><span class="image placeholder"
-data-original-image-src="media/image1.png" data-original-image-title=""
-width="2.13772in" height="3.0248in"></span></td>
+<td>
+<img alt="image" src="https://github.com/user-attachments/assets/3b3d3219-02fb-442c-8aec-b7b64bdfd0a4" />
+</td>
 </tr>
 </tbody>
 </table>
@@ -62,9 +62,9 @@ entries and domains are expected to be neighbours in the vector space.
 Our distance metric for any two vectors is the cosine of the angle
 between them, ranging from -1 (opposite) to 1 (identical), and passing
 through 0 (totally unrelated).</p></td>
-<td><span class="image placeholder"
-data-original-image-src="media/image2.png" data-original-image-title=""
-width="2.07216in" height="3.38782in"></span></td>
+<td>
+<img alt="image" src="https://github.com/user-attachments/assets/727062ed-7663-4b45-a778-e30f1704df91" />
+</td>
 </tr>
 </tbody>
 </table>
@@ -93,9 +93,9 @@ stage (DALM) albeit confined to the choice of seeds defining each domain
 (a mix of references to words and entries). In that sense the semantic
 k-nn is <strong>weakly supervised</strong>, since it works from a tiny
 proportion (8 domains) of pre-classified entities.</p></td>
-<td><span class="image placeholder"
-data-original-image-src="media/image3.png" data-original-image-title=""
-width="2.00356in" height="2.77636in"></span></td>
+<td>
+<img alt="image" src="https://github.com/user-attachments/assets/18e4504d-5c9b-4917-9bf2-d212a56f3505" />
+</td>
 </tr>
 </tbody>
 </table>
@@ -105,11 +105,9 @@ width="2.00356in" height="2.77636in"></span></td>
 Figure that could be added following discussion of classification of
 SCRIPTURE, HOLY entry.
 
-> <span class="image placeholder" original-image-src="media/image4.png"
-> original-image-title="" width="4.26413in" height="3.40451in"></span>
+<img alt="image" src="https://github.com/user-attachments/assets/7a97faa0-b821-478e-926e-e4b51a538bdb" />
 
 Figure that could be added following discussion of LD of natural_history
 domain.
 
-<span class="image placeholder" original-image-src="media/image5.png"
-original-image-title="" width="4.53536in" height="3.69771in"></span>
+<img alt="image" src="https://github.com/user-attachments/assets/02541c49-011c-4d1a-b084-3e8182d39499" />
