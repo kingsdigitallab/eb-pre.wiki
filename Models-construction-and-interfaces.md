@@ -113,7 +113,7 @@ The keyword search web page allows users to find entries by their heading, their
 
 ### Examples of use
 The figure below illustrate the use of this interface for the analysis of the classification of
-SCRIPTURE, HOLY entry.
+SCRIPTURE, HOLY and IRELAND entries under _philosophy_ and _sacred_history_ domains respectively.
 <img alt="image" src="https://github.com/user-attachments/assets/7a97faa0-b821-478e-926e-e4b51a538bdb" />
 
 The figure below illustrate the use of this interface for the analysis of Lexical Diversity of natural_history
