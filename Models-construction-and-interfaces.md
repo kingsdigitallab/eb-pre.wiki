@@ -102,12 +102,27 @@ proportion (8 domains) of pre-classified entities.</p></td>
 
 # User interface
 
-Figure that could be added following discussion of classification of
-SCRIPTURE, HOLY entry.
+KDL developed two web pages or interfaces (keyword search/cluster and semantic search) to interact with the dataset, the domains and the language model. 
 
+## Keyword search and clusters 
+
+The keyword search web page allows users to find entries by their heading, their subject terms (extracted by Knowledge Project) or their domain (assigned by KDL via step 3 in the process outlined above). Content of the entries are displayed in the right column. 
+
+* [Web page](https://kingsdigitallab.github.io/eb-pre/kwsearch.html)
+* [Documentation](https://github.com/kingsdigitallab/eb-pre/wiki/Keyword-Search)
+
+### Examples of use
+The figure below illustrate the use of this interface for the analysis of the classification of
+SCRIPTURE, HOLY entry.
 <img alt="image" src="https://github.com/user-attachments/assets/7a97faa0-b821-478e-926e-e4b51a538bdb" />
 
-Figure that could be added following discussion of LD of natural_history
+The figure below illustrate the use of this interface for the analysis of Lexical Diversity of natural_history
 domain.
-
 <img alt="image" src="https://github.com/user-attachments/assets/02541c49-011c-4d1a-b084-3e8182d39499" />
+
+## Semantic search 
+
+The semantic search web page allows users to interact directly with a copy of the language model. This copy was heavily compressed for the web, which slightly degrades its quality. One can type a word (in lowercase) or an entry heading (in UPPERCASE) to retrieve the semantically closest entries and words. A click on any result will trigger a new query. This interface lets users break free from the pre-defined domains and interrogate the dataset for any frequent terms, whether they are high level categories of knowledge, specific concepts or actual persons or places. 
+
+* [Web page](https://kingsdigitallab.github.io/eb-pre/semsearch.html?q=medicine&l=25&ml=10000)
+* [Documentation](https://github.com/kingsdigitallab/eb-pre/wiki/Semantic-Search)  
