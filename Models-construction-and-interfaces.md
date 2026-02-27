@@ -116,8 +116,8 @@ The figure below illustrate the use of this interface for the analysis of the cl
 SCRIPTURE, HOLY and IRELAND entries under _philosophy_ and _sacred_history_ domains respectively.
 <img alt="image" src="https://github.com/user-attachments/assets/7a97faa0-b821-478e-926e-e4b51a538bdb" />
 
-The figure below illustrate the use of this interface for the analysis of Lexical Diversity of natural_history
-domain.
+The figure below illustrate the use of this interface for the analysis of Lexical Diversity of _natural_history_
+domain and one of the entries (SERPENTS) assigned to this domain.
 <img alt="image" src="https://github.com/user-attachments/assets/02541c49-011c-4d1a-b084-3e8182d39499" />
 
 ## Semantic search 
