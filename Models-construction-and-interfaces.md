@@ -10,8 +10,8 @@
 <p>top2vec(Corpus) -&gt; LM</p></td>
 </tr>
 <tr class="even">
-<td><p>An input corpus is formed from the text files of all the entries
-in the digitised 7th edition. A new <strong>language model (LM)</strong>
+<td><p>An input corpus is formed from the plain text files of all the entries
+in the digitised 7th edition from the The Project project [dataset](https://github.com/TU-plogan/kp-editions) publicly available on github. The 7td edition is made of 38,754 entries (20,982 entries published from 1830 to 1842). Entry length ranges from a few words to 150,000 words. Only entries with more than 10 characters are processed, stripped of the heading and converted to lower case prior to performing the training for the language model. A new <strong>language model (LM)</strong>
 is trained from scratch by top2vec from that corpus. The language model
 is made of vectors in a 300 dimensional space. Each type of 1-gram and
 2-gram, and each entry (made of n-grams types) in the corpus correspond
