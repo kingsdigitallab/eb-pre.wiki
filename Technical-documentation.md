@@ -18,6 +18,13 @@ There are therefore two key inputs: the digitised corpus of 7th edition entries 
 
 ## (S) How should negative similarities be treated?
 
+## (S) Do all entries get assigned a domain?
+
+Some entries among the 21118 in the 7th edition drop out of the embedding and classification process. This happens in three places:
+1. 279 are not used to train the model as they contain 10 characters or fewer
+2. 51 will overwrite other entries with the same title in the model (this is possibly an issue with the source dataset)
+3. 262 don't figure within the top 10,000 nearest neighbours of any domain and are therefore assumed non-relevant to the classification (although the cut-off and associated assumption have not been verified empirically); the cut-off was also introduced for optimisation purposes (i.e. speed of classification and size of intermediary models).
+
 ## (C) How are composite entries classified?
 
 TODO: EPIDERMIS, BREAST
