@@ -1,28 +1,34 @@
-WIP - TODO
+# Questions about the embedding and classification method 
 
-# Setup
+# Preliminary concepts
 
-* clone https://github.com/TU-plogan/kp-editions
-* symlink that repo as a subdirectory kp-editions
+Our classification is a multi-staged process that involves:
+1. training from scratch of a model of word (1 and 2-grams, to be accurate) and entry embeddings from the digitised version of the 7th edition of Enc. Britannica using a third party python tool called top2vec (which internally uses Gemsin's implementation of doc2vec)
+2. computing knowledge domain embeddings from the embeddings of their seed words and entries (manually selected by the research team); those domains are then added to our model
+3. computing the pair-wise cosine similarity of every entry with each domain
+4. classifying each entry according its most similar domain (k-nn with k=1) (which is the nearest in the embedding space of our model)
 
-# Problems & questions
+There are therefore two key inputs: the digitised corpus of 7th edition entries and our domain seeds; two key outputs: a joint embedding  model (containing vectors for words, entries and domains) and the classes (domains) assigned to each entry; and two algorithmic methods: doc2vec (to produce the embeddings model) and k-nn (to assign classes).
 
-* some .txt files are missing kp-editions/eb07/TXT/p18/kp-eb0718-076202-2281-v1.txt
+# Model stability
 
-# References
+## (M) Is the training of the embedding model deterministic?
 
-## datasets
+## (M) What effects does this have on the classification?
 
-https://github.com/TU-plogan/kp-editions
-https://fast.oclc.org/fast/ontology/1.0/
+## (M) How reliable is the classification if the model construction is stochastic?
 
-## ui
+## 
 
-https://bulma.io/documentation/components/panel/
-https://github.com/itemsapi/itemsjs
+# Multi-label
 
-## nlp
+## (C) What does the similarity between nearest neighbour(s) means?
 
-https://github.com/neuml/txtai
-https://github.com/ddangelov/Top2Vec
+## (C) How are composite entries classified?
+
+EPIDERMIS, BREAST
+
+## (S) Is there a pattern in the distribution of the entries wrt to their domains
+
+## (M) Why is NAVIGATION, INLAND assigned to sacred history with a similarity of 0.00?
 
