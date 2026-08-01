@@ -2,6 +2,8 @@
 
 # Preliminary concepts
 
+For a more detailed description, refer to the [Models construction and interfaces](Models-construction-and-interfaces) page.
+
 Our classification is a multi-staged process that involves:
 1. training from scratch of a model of word (1 and 2-grams, to be accurate) and entry embeddings from the digitised version of the 7th edition of Enc. Britannica using a third party python tool called top2vec (which internally uses Gemsin's implementation of doc2vec)
 2. computing knowledge domain embeddings from the embeddings of their seed words and entries (manually selected by the research team); those domains are then added to our model
