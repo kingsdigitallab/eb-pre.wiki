@@ -12,21 +12,15 @@ Our classification is a multi-staged process that involves:
 
 There are therefore two key inputs: the digitised corpus of 7th edition entries and our domain seeds; two key outputs: a joint embedding  model (containing vectors for words, entries and domains) and the classes (domains) assigned to each entry; and two algorithmic methods: doc2vec (to produce the embeddings model) and k-nn (to assign classes).
 
-# Model stability
-
-## (M) Is the training of the embedding model deterministic?
-
-## (M) What effects does this have on the classification?
-
-## (M) How reliable is the classification if the model construction is stochastic?
-
 # Multi-label
 
 ## (C) What does the similarity between nearest neighbour(s) means?
 
+## (S) How should negative similarities be treated?
+
 ## (C) How are composite entries classified?
 
-EPIDERMIS, BREAST
+TODO: EPIDERMIS, BREAST
 
 ## (S) Is there a pattern in the distribution of the entries wrt to their domains
 
@@ -35,4 +29,16 @@ TODO: add chart
 ## (B) Where does the tall vertical bar on the left of the chart come from?
 
 ## (B) Why is NAVIGATION, INLAND assigned to sacred history with a similarity of 0.00?
+
+It seems odd for an entry to have such a low similarity with its nearest domain.
+
+The nearest neighbour according to the semsearch is civil_history with a score of 0.105, which looks much more likely. Sacred history has a score of -0.015 (and philosophy -0.052).
+
+# Model stability
+
+## (M) Is the training of the embedding model deterministic?
+
+## (M) What effects does this have on the classification?
+
+## (M) How reliable is the classification if the model construction is stochastic?
 
