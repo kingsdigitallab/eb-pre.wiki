@@ -20,10 +20,6 @@ There are therefore two key inputs: the digitised corpus of 7th edition entries 
 
 ## (M) How reliable is the classification if the model construction is stochastic?
 
-## (B) Where does the tall vertical bar on the left of the chart come from?
-
-TODO: add chart
-
 # Multi-label
 
 ## (C) What does the similarity between nearest neighbour(s) means?
@@ -33,6 +29,10 @@ TODO: add chart
 EPIDERMIS, BREAST
 
 ## (S) Is there a pattern in the distribution of the entries wrt to their domains
+
+TODO: add chart
+
+## (B) Where does the tall vertical bar on the left of the chart come from?
 
 ## (B) Why is NAVIGATION, INLAND assigned to sacred history with a similarity of 0.00?
 
