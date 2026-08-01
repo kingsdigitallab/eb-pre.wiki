@@ -38,9 +38,15 @@ A high margin could be interpreted as confidence indicator in the single domain 
 
 Whereas entries with a low margin are could plausibly have been assigned to the second domain. 
 
-More importantly the classification of entries with a low margin is more susceptible to change when a model is retrained. That's the area on the right of the following chart. All entries on the right of the red vertical line has a second domain which is 95% as similar as the nearest. For instance ENIGMA similarity to sacred_history and civil_history is respectively 0.170804 and 0.170778 with a ratio is 99% (or, said differently, a margin of less than 1%).
+More importantly the classification of entries with a low margin is more susceptible to change when a model is retrained. That's the area on the right of the following chart. 
 
 <img width="889" height="390" alt="image" src="https://github.com/user-attachments/assets/91c15fe7-047a-41b5-9d5e-38c78573e3ec" />
+
+All entries on the right of the red vertical line has a second domain which is 95% as similar as the nearest. For instance RHYTHM similarity to philosophy and fine_arts is respectively 0.391224 and 0.386828 with a ratio of 99% (or, said differently, a margin of 1%).
+
+<img width="856" height="323" alt="image" src="https://github.com/user-attachments/assets/4a189799-a4a0-4897-bcac-b8d0ad58f268" />
+
+The chart shows a distribution of entries strongly skewed toward multiple memberships. According to our model, the large majority of entries have a margin lower than 50%. This shows that an analysis of the results (e.g. linguistic diversity) based on the nearest domain only will lack valuable information. Unless there is a way to concentrate on the high margin entries only or properties correlated with it. It could be useful to know if the entry size is such property.
 
 ## (B) Where does the tall vertical bar on the left of the chart come from?
 
