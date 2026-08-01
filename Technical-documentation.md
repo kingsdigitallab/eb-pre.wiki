@@ -22,25 +22,31 @@ There are therefore two key inputs: the digitised corpus of 7th edition entries 
 
 TODO: EPIDERMIS, BREAST
 
-## (S) Is there a pattern in the distribution of the entries wrt to their domains
-
-TODO: add chart
-
-## (B) Where does the tall vertical bar on the left of the chart come from?
-
-Chart taken from this [analytical notebook](https://github.com/kingsdigitallab/eb-pre/blob/main/notebooks/domain_closeness.ipynb).
-
-<img width="889" height="390" alt="image" src="https://github.com/user-attachments/assets/91c15fe7-047a-41b5-9d5e-38c78573e3ec" />
-
-The vertical bar on the left indicates around ~1800 entries with second closest domain almost totally dissimilar to the entry. Which is plausible except for that spike being totally discontinuous in the chart...
-
 ## (B) Why is NAVIGATION, INLAND assigned to sacred history with a similarity of 0.00?
 
 It seems odd for an entry to have such a low similarity with its nearest domain.
 
 The nearest neighbour according to the semsearch is civil_history with a score of 0.105, which looks much more likely. Sacred history has a score of -0.015 (and philosophy -0.052).
 
+Explanation: 262 entries like NAVIGATION, INLAND have a similarity score of 0.0 in the index and keyword search interface and their domain is arbitrarily assigned. What they have in common is that they don't belong to the top 10k nearest neighbours of any domain. The 10k cut off is a speed and disk optimisation in semantic_search.py based on the assumption that those remote entries wouldn't be relevant. But the assignment of an arbitrary domain is a bug.
 
+## (S) Is there a pattern in the distribution of the entries wrt to their domains
+
+See this [analytical notebook](https://github.com/kingsdigitallab/eb-pre/blob/main/notebooks/domain_closeness.ipynb) for some investigation of the notion of "margin" which is how much closer, relatively, and entry is to its nearest domain compared to its second nearest. 
+
+A high margin could be interpreted as confidence indicator in the single domain assigned to an entry.
+
+Whereas entries with a low margin are could plausibly have been assigned to the second domain. 
+
+More importantly the classification of entries with a low margin is more susceptible to change when a model is retrained.
+
+<img width="889" height="390" alt="image" src="https://github.com/user-attachments/assets/91c15fe7-047a-41b5-9d5e-38c78573e3ec" />
+
+## (B) Where does the tall vertical bar on the left of the chart come from?
+
+The vertical bar on the left indicates around ~1800 entries with second closest domain almost totally dissimilar to the entry. Which is plausible except for that spike being totally discontinuous in the chart...
+
+Explanation: this is an artefact of the 10k cut-off among domain neighbours explained earlier. There are 1757 entries within the top 10k nearest neighbours of only one domain. So the second similarity is unknown and artificially set to 0.0. The ratio second / closest score is therefore 0.0 for all those entries.
 
 # Model stability
 
