@@ -38,7 +38,7 @@ A high margin could be interpreted as confidence indicator in the single domain 
 
 Whereas entries with a low margin are could plausibly have been assigned to the second domain. 
 
-More importantly the classification of entries with a low margin is more susceptible to change when a model is retrained.
+More importantly the classification of entries with a low margin is more susceptible to change when a model is retrained. That's the area on the right of the following chart. All entries on the right of the red vertical line has a second domain which is 95% as similar as the nearest. For instance ENIGMA similarity to sacred_history and civil_history is respectively 0.170804 and 0.170778 with a ratio is 99% (or, said differently, a margin of less than 1%).
 
 <img width="889" height="390" alt="image" src="https://github.com/user-attachments/assets/91c15fe7-047a-41b5-9d5e-38c78573e3ec" />
 
