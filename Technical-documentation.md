@@ -28,11 +28,19 @@ TODO: add chart
 
 ## (B) Where does the tall vertical bar on the left of the chart come from?
 
+Chart taken from this [analytical notebook](https://github.com/kingsdigitallab/eb-pre/blob/main/notebooks/domain_closeness.ipynb).
+
+<img width="889" height="390" alt="image" src="https://github.com/user-attachments/assets/91c15fe7-047a-41b5-9d5e-38c78573e3ec" />
+
+The vertical bar on the left indicates around ~1800 entries with second closest domain almost totally dissimilar to the entry. Which is plausible except for that spike being totally discontinuous in the chart...
+
 ## (B) Why is NAVIGATION, INLAND assigned to sacred history with a similarity of 0.00?
 
 It seems odd for an entry to have such a low similarity with its nearest domain.
 
 The nearest neighbour according to the semsearch is civil_history with a score of 0.105, which looks much more likely. Sacred history has a score of -0.015 (and philosophy -0.052).
+
+
 
 # Model stability
 
