@@ -5,7 +5,7 @@
 For a more detailed description, refer to the [Models construction and interfaces](Models-construction-and-interfaces) page.
 
 Our classification is a multi-staged process that involves:
-1. training from scratch of a model of word (1 and 2-grams, to be accurate) and entry embeddings from [the digitised version of the 7th edition of Enc. Britannica](https://tu-plogan.github.io/source/r_7th_edition.html) using a third party python tool called [top2vec](https://github.com/ddangelov/Top2Vec) (which internally uses [Gemsin](https://github.com/piskvorky/gensim)'s doc2vec implementation of [a paragraph vectorisation method](https://arxiv.org/abs/1405.4053))
+1. training from scratch of a model of word (1 and 2-grams, to be accurate) and entry embeddings from [the digitised version of the 7th edition of Enc. Britannica](https://tu-plogan.github.io/source/r_7th_edition.html) using a third party python tool called [top2vec](https://github.com/ddangelov/Top2Vec) (which internally uses [Gemsin](https://github.com/piskvorky/gensim)'s [doc2vec implementation](https://radimrehurek.com/gensim/models/doc2vec.html) of [a paragraph vectorisation method](https://arxiv.org/abs/1405.4053))
 2. computing knowledge domain embeddings from the embeddings of their seed words and entries (manually selected by the research team); those domains are then added to our model
 3. computing the pair-wise [cosine similarity](https://www.ibm.com/think/topics/cosine-similarity) of every entry with each domain (resulting in a number between -1 (opposite meaning) and 1 (same meaning), where 0 indicates no similarity at all)
 4. classifying each entry according its most similar domain (i.e. [k-nearest neighbours](https://www.ibm.com/think/topics/knn) (k-nn) with k=1) (which is the nearest in the embedding space of our model)
@@ -69,9 +69,31 @@ Explanation: this is an artefact of the 10k cut-off among domain neighbours expl
 
 # Model stability
 
-## (M) Is the training of the embedding model deterministic?
+## (M) Is the method deterministic?
 
-## (M) What effects does this have on the classification?
+The k-nn classification is deterministic.
+
+But the training of the model is stochastic as briefly explained in [Gensim's documentation](https://radimrehurek.com/gensim/auto_examples/tutorials/run_doc2vec_lee.html):
+
+> Also note that because the underlying training/inference algorithms are an iterative approximation problem that makes use of internal randomization, repeated inferences of the same text will return slightly different vectors.
+
+In fact there are many sources of randomness in doc2vec, as explained on [this FAQ by the author of Gensim, Question 11](https://github.com/piskvorky/gensim/wiki/Recipes-&-FAQ#user-content-q11-ive-trained-my-word2vec--doc2vec--etc-model-repeatedly-using-the-exact-same-text-corpus-but-the-vectors-are-different-each-time-is-there-a-bug-or-have-i-made-a-mistake-2vec-training-non-determinism).
+
+### Is it possible to make it deterministic? 
+
+Possibly, according to that FAQ. But not so easily and it will prohibitively slow down the training.
+
+### So how can I reproduce your results?
+
+Unfortunately the full top2vec embedding model takes half a gigabyte, which is too large for a github repository. We do keep some offline copies on our machine. We include [a heavily quantised version of the latest model on github](https://github.com/kingsdigitallab/eb-pre/blob/main/data/semantic_search/semantic_search-edition_7-doc2vec-learn-mc_40-ng_1-tm_0.5-ch_sentence-de_2.tv2.json), to enable live searches on the Semantic Search interface.
+
+The code repository contains tested instructions on how to recreate all the files albeit with some variation due to the stochastic effect explained above.
+
+## (M) What effects does the stochastic training have on your method?
+
+The absolute position of the word and entry embeddings in the vector space will be completely different between two models trained with exactly the same input data. However their relative distribution and therefore some measures of proximity among related embeddings should remain compatible (e.g. surgery and medicine will always have a high cosine similarity).
+
+The variations will have an effect on the classification itself. The order of the ranking among the top N neighbours of any domain will change. And entries with low margin of assignment to a domain can swing to another primary domain after retraining the model. So this raises questions about the stability of our classifier and classification.
 
 ## (M) How reliable is the classification if the model construction is stochastic?
 
