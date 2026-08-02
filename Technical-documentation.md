@@ -18,6 +18,12 @@ There are therefore two key inputs: the digitised corpus of 7th edition entries 
 
 ## (S) How should negative similarities be treated?
 
+The cosine similarity measure produces a value between -1.0 and 1.0. 1.0 is considered the highest level of semantic similarity between an entry and a domain. In our model the highest similarity score is 0.716, between the entry SACRED and the domain sacred_history.
+
+Any pair with a similarity close to 0.0 is considered semantically orthogonal. They refer to completely different topics.
+
+What about -1.0? This can be interpreted as related but in a complete opposite sense. Although negative values can be interpreted as higher relevancy than 0.0, we decided to treat them as less relevant. In practice this choice shouldn't matter too much as the -0.150 is the lowest pair-wise similarity in our system.
+
 ## (S) Do all entries get assigned a domain?
 
 Some entries among the 21118 in the 7th edition drop out of the embedding and classification process. This happens in three places:
@@ -49,11 +55,11 @@ More importantly the classification of entries with a low margin is more suscept
 
 <img width="889" height="390" alt="image" src="https://github.com/user-attachments/assets/91c15fe7-047a-41b5-9d5e-38c78573e3ec" />
 
-All entries on the right of the red vertical line has a second domain which is 95% as similar as the nearest. For instance RHYTHM similarity to philosophy and fine_arts is respectively 0.391224 and 0.386828 with a ratio of 99% (or, said differently, a margin of 1%).
+All entries on the right of the red vertical line has a second domain which is 95% as similar as the nearest. For instance RHYTHM similarity to philosophy and fine_arts is respectively 0.391224 and 0.386828 with a ratio of 99% (or, said differently, a margin of 1%). 
 
 <img width="856" height="323" alt="image" src="https://github.com/user-attachments/assets/4a189799-a4a0-4897-bcac-b8d0ad58f268" />
 
-The chart shows a distribution of entries strongly skewed toward multiple memberships. According to our model, the large majority of entries have a margin lower than 50%. This shows that an analysis of the results (e.g. linguistic diversity) based on the nearest domain only will lack valuable information. Unless there is a way to concentrate on the high margin entries only or properties correlated with it. It could be useful to know if the entry size is such property.
+The chart shows a distribution of entries strongly skewed toward multiple memberships. According to our model, the large majority of entries have a margin lower than 50%. This shows that an analysis of the results (e.g. linguistic diversity) based on the nearest domain only will lack valuable information. Unless there is a way to concentrate on the high margin entries only or properties correlated with it. It could be useful to know if the entry size is one such property. In the above screenshot, ELCESAITES has a high similarity score with its two nearest domains. It seems to confirms that a high score can't be taken as a sign of high margin.
 
 ## (B) Where does the tall vertical bar on the left of the chart come from?
 
