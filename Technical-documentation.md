@@ -14,7 +14,7 @@ There are therefore two key inputs: the digitised corpus of 7th edition entries 
 
 # Multi-label
 
-## (C) What does the similarity between nearest neighbour(s) means?
+## (C) What does the similarity between nearest neighbour(s) mean?
 
 ## (S) How should negative similarities be treated?
 
