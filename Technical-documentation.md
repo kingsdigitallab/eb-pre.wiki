@@ -16,7 +16,7 @@ There are therefore two key inputs: the digitised corpus of 7th edition entries 
 
 ## (C) What does the similarity between nearest neighbour(s) mean?
 
-## (S) How should negative similarities be treated?
+## How should negative similarities be treated?
 
 The cosine similarity measure produces a value between -1.0 and 1.0. 1.0 is considered the highest level of semantic similarity between an entry and a domain. In our model the highest similarity score is 0.716, between the entry SACRED and the domain sacred_history.
 
@@ -24,7 +24,7 @@ Any pair with a similarity close to 0.0 is considered semantically orthogonal. T
 
 What about -1.0? This can be interpreted as related but in a complete opposite sense. Although negative values can be interpreted as higher relevancy than 0.0, we decided to treat them as less relevant. In practice this choice shouldn't matter too much as the -0.150 is the lowest pair-wise similarity in our system.
 
-## (S) Do all entries get assigned a domain?
+## Do all entries get assigned a domain?
 
 Some entries among the 21118 in the 7th edition drop out of the embedding and classification process. This happens in three places:
 1. 279 are not used to train the model as they contain 10 characters or fewer
@@ -33,7 +33,7 @@ Some entries among the 21118 in the 7th edition drop out of the embedding and cl
 
 Should all entries get assigned a primary domain? Perhaps not when they are semantically too remote to any domain, or when the margin with second closest domain is too small. (See discussion about margin lower down this document). The problem is where and how to draw a line.
 
-## (C) How are composite entries classified?
+## How are composite entries classified?
 
 TODO: EPIDERMIS, BREAST
 
@@ -45,7 +45,7 @@ The nearest neighbour according to the semsearch is civil_history with a score o
 
 Explanation: 262 entries like NAVIGATION, INLAND have a similarity score of 0.0 in the index and keyword search interface and their domain is arbitrarily assigned. What they have in common is that they don't belong to the top 10k nearest neighbours of any domain. The 10k cut off is a speed and disk optimisation in semantic_search.py based on the assumption that those remote entries wouldn't be relevant. But the assignment of an arbitrary domain is a bug.
 
-## (S) Is there a pattern in the distribution of the entries wrt to their domains
+## Is there a pattern in the distribution of the entries wrt to their domains
 
 See this [analytical notebook](https://github.com/kingsdigitallab/eb-pre/blob/main/notebooks/domain_closeness.ipynb) for some investigation of the notion of "margin" which is how much closer, relatively, and entry is to its nearest domain compared to its second nearest. 
 
@@ -71,7 +71,7 @@ Explanation: this is an artefact of the 10k cut-off among domain neighbours expl
 
 # Model stability
 
-## (M) Is the method deterministic?
+## Is the method deterministic?
 
 The k-nn classification is deterministic.
 
@@ -85,13 +85,13 @@ In fact there are many sources of randomness in doc2vec, as explained on [this F
 
 Possibly, according to that FAQ. But not so easily and it will prohibitively slow down the training.
 
-### So how can I reproduce your results?
+### So how can I reproduce the results?
 
 Unfortunately the full top2vec embedding model takes half a gigabyte, which is too large for a github repository. We do keep some offline copies on our machine. We include [a heavily quantised version of the latest model on github](https://github.com/kingsdigitallab/eb-pre/blob/main/data/semantic_search/semantic_search-edition_7-doc2vec-learn-mc_40-ng_1-tm_0.5-ch_sentence-de_2.tv2.json), to enable live searches on the Semantic Search interface.
 
 The code repository contains tested instructions on how to recreate all the files albeit with some variation due to the stochastic effect explained above.
 
-## (M) What effects does the stochastic training have on your method?
+## What effects does the stochastic training have on your method?
 
 The absolute position of the word and entry embeddings in the vector space will be completely different between two models trained with exactly the same input data. However their relative distribution and therefore some measures of proximity among related embeddings should remain compatible (e.g. surgery and medicine will always have a high cosine similarity).
 
