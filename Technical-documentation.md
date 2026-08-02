@@ -31,6 +31,8 @@ Some entries among the 21118 in the 7th edition drop out of the embedding and cl
 2. 51 overwrite other entries with the same title in the model (this is possibly an issue with the source dataset)
 3. 262 don't figure within the top 10,000 nearest neighbours of any domain and are therefore assumed non-relevant to the classification (although the cut-off and associated assumption have not been verified empirically); the cut-off was also introduced for optimisation purposes (i.e. speed of classification and size of intermediary models).
 
+Should all entries get assigned a primary domain? Perhaps not when they are semantically too remote to any domain, or when the margin with second closest domain is too small. (See discussion about margin lower down this document). The problem is where and how to draw a line.
+
 ## (C) How are composite entries classified?
 
 TODO: EPIDERMIS, BREAST
