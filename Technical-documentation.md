@@ -43,11 +43,13 @@ It seems odd for an entry to have such a low similarity with its nearest domain.
 
 The nearest neighbour according to the semsearch is civil_history with a score of 0.105, which looks much more likely. Sacred history has a score of -0.015 (and philosophy -0.052).
 
-Explanation: 262 entries like NAVIGATION, INLAND have a similarity score of 0.0 in the index and keyword search interface and their domain is arbitrarily assigned. What they have in common is that they don't belong to the top 10k nearest neighbours of any domain. The 10k cut off is a speed and disk optimisation in semantic_search.py based on the assumption that those remote entries wouldn't be relevant. But the assignment of an arbitrary domain is a bug.
+Explanation: 262 entries like NAVIGATION, INLAND have a similarity score of 0.0 in the index and keyword search interface and their domain is arbitrarily assigned. What they have in common is that they don't belong to the top 10k nearest neighbours of any domain. The 10k cut off is a speed and disk optimisation in semantic_search.py based on the assumption that those remote entries wouldn't be relevant. But **the assignment of an arbitrary domain is a bug**.
 
 <img width="273" height="268" alt="image" src="https://github.com/user-attachments/assets/91ff4ddf-ff77-49d5-a8ce-b87582a52c22" />
 
 The [list of nearest domains to NAVIGATION, INLAND, as seen on the Semantic Search interface](https://kingsdigitallab.github.io/eb-pre/semsearch.html?q=NAVIGATION,%20INLAND&l=25&ml=1000&xl=0) shows different and more plausible values. That's because they are dynamically computed from the compressed (and more approximate) embedding model rather than drawing from the classification labels. However the underlying principle is the same and that list indicates what primary domain (civil_history by a small margin) the entry could have been assigned to without the aforementioned bug.
+
+It's also interesting to note that despite the similarity scores with domains being very low for that entry, the actual ranking of the domain according to their score looks plausible. That feeds into our question about whether all entries should be classified or not and where to draw a line if not.
 
 ## Is there a pattern in the distribution of the entries wrt to their domains
 
@@ -65,7 +67,7 @@ All entries on the right of the red vertical line has a second domain which is 9
 
 <img width="856" height="323" alt="image" src="https://github.com/user-attachments/assets/4a189799-a4a0-4897-bcac-b8d0ad58f268" />
 
-The chart shows a distribution of entries strongly skewed toward multiple memberships. According to our model, the large majority of entries have a margin lower than 50%. This shows that an analysis of the results (e.g. linguistic diversity) based on the nearest domain only will lack valuable information. Unless there is a way to concentrate on the high margin entries only or properties correlated with it. It could be useful to know if the entry size is one such property. In the above screenshot, ELCESAITES has a high similarity score with its two nearest domains. It seems to confirms that a high score can't be taken as a sign of high margin.
+The chart shows a distribution of entries strongly skewed toward multiple memberships. According to our model, a **large majority of entries have a margin lower than 50%**. This shows that an analysis of the results (e.g. linguistic diversity) based on the nearest domain only will lack valuable information. Unless there is a way to concentrate on the high margin entries only or properties correlated with it. It would be useful to know if the entry size is one such property. In the above screenshot, ELCESAITES has a high similarity score with its two nearest domains. It seems to support the hypothesis that **a high score can't be taken as a sign of high margin**. 
 
 ## (B) Where does the tall vertical bar on the left of the chart come from?
 
