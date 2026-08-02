@@ -45,6 +45,10 @@ The nearest neighbour according to the semsearch is civil_history with a score o
 
 Explanation: 262 entries like NAVIGATION, INLAND have a similarity score of 0.0 in the index and keyword search interface and their domain is arbitrarily assigned. What they have in common is that they don't belong to the top 10k nearest neighbours of any domain. The 10k cut off is a speed and disk optimisation in semantic_search.py based on the assumption that those remote entries wouldn't be relevant. But the assignment of an arbitrary domain is a bug.
 
+<img width="273" height="268" alt="image" src="https://github.com/user-attachments/assets/91ff4ddf-ff77-49d5-a8ce-b87582a52c22" />
+
+The [list of nearest domains to NAVIGATION, INLAND, as seen on the Semantic Search interface](https://kingsdigitallab.github.io/eb-pre/semsearch.html?q=NAVIGATION,%20INLAND&l=25&ml=1000&xl=0) shows different and more plausible values. That's because they are dynamically computed from the compressed (and more approximate) embedding model rather than drawing from the classification labels. However the underlying principle is the same and that list indicates what primary domain (civil_history by a small margin) the entry could have been assigned to without the aforementioned bug.
+
 ## Is there a pattern in the distribution of the entries wrt to their domains
 
 See this [analytical notebook](https://github.com/kingsdigitallab/eb-pre/blob/main/notebooks/domain_closeness.ipynb) for some investigation of the notion of "margin" which is how much closer, relatively, and entry is to its nearest domain compared to its second nearest. 
@@ -73,9 +77,9 @@ Explanation: this is an artefact of the 10k cut-off among domain neighbours expl
 
 ## Is the method deterministic?
 
-The k-nn classification is deterministic.
+The k-nn classification itself is deterministic.
 
-But the training of the model is stochastic as briefly explained in [Gensim's documentation](https://radimrehurek.com/gensim/auto_examples/tutorials/run_doc2vec_lee.html):
+But **the training of the embedding model is stochastic** as briefly explained in [Gensim's documentation](https://radimrehurek.com/gensim/auto_examples/tutorials/run_doc2vec_lee.html):
 
 > Also note that because the underlying training/inference algorithms are an iterative approximation problem that makes use of internal randomization, repeated inferences of the same text will return slightly different vectors.
 
