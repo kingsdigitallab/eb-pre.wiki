@@ -107,7 +107,7 @@ The variations will have an effect on the classification itself. The order of th
 
 The first table shows the number of entries classified by domain before and after retraining the embedding model. The method (code) and the source data are exactly the same between the two classification; the only variation is the stochastic effect of the model training.
 
-<img width="504" height="348" alt="image" src="https://github.com/user-attachments/assets/7a5d495a-1f23-4c79-8e72-c11ab5dbcd4d" />
+<img width="631" height="251" alt="image" src="https://github.com/user-attachments/assets/3755e925-7eba-4e4f-ab20-95d8ba4284cc" />
 
 TODO: explain
 
