@@ -1,5 +1,7 @@
 # Questions about the embedding and classification methods 
 
+Note that the the data analysis notebooks used to answer some of the questions below were generate by an AI code assistant (opencode/GLM 5.2 on KCL e-Research platform). This document and the interpretations it contains were not AI-assisted.
+
 # Preliminary concepts
 
 For a more detailed description, refer to the [Models construction and interfaces](Models-construction-and-interfaces) page.
@@ -75,6 +77,18 @@ The vertical bar on the left indicates around ~1800 entries with second closest 
 
 Explanation: this is an artefact of the 10k cut-off among domain neighbours explained earlier. There are 1757 entries within the top 10k nearest neighbours of only one domain. So the second similarity is unknown and artificially set to 0.0. The ratio second / closest score is therefore 0.0 for all those entries.
 
+## Margin per domain 
+
+<img width="884" height="698" alt="image" src="https://github.com/user-attachments/assets/e6355524-2775-49a9-bd98-438efad317f5" />
+
+theology has the lowest margin, and useful_arts the highest. This could be explained by the domains having, respectively, more (e.g. theology and philosophy closely related) and less topical overlap with other domains.
+
+## Margin vs article size
+
+<img width="884" height="398" alt="image" src="https://github.com/user-attachments/assets/5001b06a-5313-4978-b944-3c60a59badc7" />
+
+The plot and the correlation measures indicate **no significant correlations between margin and article size**. 
+
 # Model stability
 
 ## Is the method deterministic?
@@ -125,7 +139,7 @@ The third table is a break down per domain.
 
 Looking at the number of top 1000 entries that get a different domain, the variance is quite strong compared to the average. The worst affected in this test is theology with 261 entries out of 1000 (26%) being reclassified to another domain. Whereas only 1 entry in useful_art swings to another domain. **So although we see that the average fluctuation is 10% in the top 1000 among any domain, individual domains can see a 26% variation due to the stochastic effect**.
 
-## (S) Could margin information be used to reduce instability in the classification
+## (S) Could margin information be used to reduce instability in the classification?
 
 If we knew some entries are less susceptible to variation across retraining, we could focus our research on those. One hypothesis is that entries with higher margin (i.e. entry is much more similar to nearest domain than second nearest) are more robust against model variance caused by the stochastic effect. If proven right, we could filter out entries below a certain margin threshold from our top N selection for each primary domain. With the hope that this would bring much more significant comparison of linguistic attributes among the domains.
 
