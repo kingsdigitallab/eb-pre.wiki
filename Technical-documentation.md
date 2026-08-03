@@ -159,13 +159,11 @@ To test the correlation between both we look at the proportion of entries within
 
 Spearman rho 0.440 shows a moderate correlation between both measures.
 
-<img width="736" height="292" alt="image" src="https://github.com/user-attachments/assets/db0db437-8eae-4a4d-a7d5-09ec106e8730" />
+<img width="736" height="313" alt="image" src="https://github.com/user-attachments/assets/5ec00e83-4944-4158-9ff6-4a5953bcb2be" />
 
 <img width="396" height="368" alt="image" src="https://github.com/user-attachments/assets/4ca812af-e460-4152-8efa-1e2c8b4bde07" />
 
 The chart and stats above confirm that correlation.
 
 <img width="403" height="290" alt="image" src="https://github.com/user-attachments/assets/cf61aeb4-dad1-4675-8e0d-5947985c5c7c" />
-
-
 
