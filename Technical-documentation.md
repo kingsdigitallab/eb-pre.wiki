@@ -139,6 +139,8 @@ The second table shows the number entries, among the N nearest to their closest 
 
 To understand the first row, consider the top 10 entries for the 8 domains, that is 80 entries. 24 of which are no longer in the top 10 after reclassification (that's 30%). But none of them have been assigned to a different domain after reclassification. That means that among the top 10, **on average**, there is 100% stability against the stochastic effect. That **drops to 98% among the top 100, and 90% among the top 1000**. On average, when measuring the lexical diversity over the top 1000 entries for a domain, there's a 10% error due to the stochastic effect.
 
+**Overall 17% of the entries are reclassified differently**.
+
 The third table is a break down per domain.
 
 <img width="461" height="353" alt="image" src="https://github.com/user-attachments/assets/24515f5a-343b-4e0c-9853-510a7f54f954" />
@@ -149,4 +151,21 @@ Looking at the number of top 1000 entries that get a different domain, the varia
 
 If we knew some entries are less susceptible to variation across retraining, we could focus our research on those. One hypothesis is that entries with higher margin (i.e. entry is much more similar to nearest domain than second nearest) are more robust against model variance caused by the stochastic effect. If proven right, we could filter out entries below a certain margin threshold from our top N selection for each primary domain. With the hope that this would bring much more significant comparison of linguistic attributes among the domains.
 
-TODO: check correlation of margin with other properties (entry stability, size and score).
+## Margin vs stability
+
+(More details in the margin_and_stability notebook)
+
+To test the correlation between both we look at the proportion of entries within a particular margin range that preserve their domain after reclassification. Overall 17% get their primary domain reassigned.
+
+Spearman rho 0.440 shows a moderate correlation between both measures.
+
+<img width="736" height="292" alt="image" src="https://github.com/user-attachments/assets/db0db437-8eae-4a4d-a7d5-09ec106e8730" />
+
+<img width="396" height="368" alt="image" src="https://github.com/user-attachments/assets/4ca812af-e460-4152-8efa-1e2c8b4bde07" />
+
+The chart and stats above confirm that correlation.
+
+<img width="403" height="290" alt="image" src="https://github.com/user-attachments/assets/cf61aeb4-dad1-4675-8e0d-5947985c5c7c" />
+
+
+
