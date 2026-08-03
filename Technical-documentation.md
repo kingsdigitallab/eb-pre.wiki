@@ -105,7 +105,7 @@ The variations will have an effect on the classification itself. The order of th
 
 ## (M) How reliable is the classification if the model construction is stochastic?
 
-The first table shows the number of entries classified by domain before and after retraining the embedding model. The method (code) and the source data are exactly the same between the two classification; the only variation is the stochastic effect of the model training.
+The first table shows the number of entries classified by domain before and after retraining the embedding model. The method (code) and the source data are exactly the same between the two classification; the only variation are the embeddings due to the stochasticity of the training (i.e. "stochastic effect").
 
 <img width="631" height="251" alt="image" src="https://github.com/user-attachments/assets/3755e925-7eba-4e4f-ab20-95d8ba4284cc" />
 
