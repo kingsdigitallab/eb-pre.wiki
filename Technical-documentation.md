@@ -123,4 +123,4 @@ The third table is a break down per domain.
 
 <img width="471" height="354" alt="image" src="https://github.com/user-attachments/assets/b7fcebee-3370-485e-acc5-3ea9b5313e02" />
 
-Looking at the number of top 1000 entries that get a different domain, the variance is quite strong compared to the average. The worst affected in this test is theology with 261 entries out of 1000 (26%) being reclassified to another domain. Whereas only 1 entry in useful_art swings to another domain. So although we see that the average fluctuation is 10% in the top 1000 among any domain, individual domains can see a 26% variation due to the stochastic effect.
+Looking at the number of top 1000 entries that get a different domain, the variance is quite strong compared to the average. The worst affected in this test is theology with 261 entries out of 1000 (26%) being reclassified to another domain. Whereas only 1 entry in useful_art swings to another domain. **So although we see that the average fluctuation is 10% in the top 1000 among any domain, individual domains can see a 26% variation due to the stochastic effect**.
