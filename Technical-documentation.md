@@ -37,7 +37,11 @@ Should all entries get assigned a primary domain? Perhaps not when they are sema
 
 ## How are composite entries classified?
 
-TODO: EPIDERMIS, BREAST
+Some entries contain multiple headwords. Or they can have multiple acceptions. In these cases the entry isn't expected to belong to one particular domain. They may have high similarity scores against multiple domains.
+
+TODO: examples
+
+How many entries are composite? TODO
 
 ## (B) Why is NAVIGATION, INLAND assigned to sacred history with a similarity of 0.00?
 
