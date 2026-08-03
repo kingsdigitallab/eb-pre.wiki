@@ -139,7 +139,7 @@ The second table shows the number entries, among the N nearest to their closest 
 
 To understand the first row, consider the top 10 entries for the 8 domains, that is 80 entries. 24 of which are no longer in the top 10 after reclassification (that's 30%). But none of them have been assigned to a different domain after reclassification. That means that among the top 10, **on average**, there is 100% stability against the stochastic effect. That **drops to 98% among the top 100, and 90% among the top 1000**. On average, when measuring the lexical diversity over the top 1000 entries for a domain, there's a 10% error due to the stochastic effect.
 
-**Overall 17% of the entries are reclassified differently**.
+**Overall 17% of the entries are reclassified differently**, this is our baseline.
 
 The third table is a break down per domain.
 
