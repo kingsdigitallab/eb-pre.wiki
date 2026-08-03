@@ -124,3 +124,9 @@ The third table is a break down per domain.
 <img width="461" height="353" alt="image" src="https://github.com/user-attachments/assets/24515f5a-343b-4e0c-9853-510a7f54f954" />
 
 Looking at the number of top 1000 entries that get a different domain, the variance is quite strong compared to the average. The worst affected in this test is theology with 261 entries out of 1000 (26%) being reclassified to another domain. Whereas only 1 entry in useful_art swings to another domain. **So although we see that the average fluctuation is 10% in the top 1000 among any domain, individual domains can see a 26% variation due to the stochastic effect**.
+
+## (S) Could margin information be used to reduce instability in the classification
+
+If we knew some entries are less susceptible to variation across retraining, we could focus our research on those. One hypothesis is that entries with higher margin (i.e. entry is much more similar to nearest domain than second nearest) are more robust against model variance caused by the stochastic effect. If proven right, we could filter out entries below a certain margin threshold from our top N selection for each primary domain. With the hope that this would bring much more significant comparison of linguistic attributes among the domains.
+
+TODO: check correlation of margin with other properties (entry stability, size and score).
