@@ -87,7 +87,13 @@ theology has the lowest margin, and useful_arts the highest. This could be expla
 
 <img width="884" height="398" alt="image" src="https://github.com/user-attachments/assets/5001b06a-5313-4978-b944-3c60a59badc7" />
 
-The plot and the correlation measures indicate **no significant correlations between margin and article size**. 
+The plot and the correlation measures indicate **no significant correlations between margin and article size overall**. 
+
+## Margin vs similarity to first domain
+
+<img width="887" height="422" alt="image" src="https://github.com/user-attachments/assets/85a29aa7-12cc-4018-b447-bfc846beacfc" />
+
+There is a moderate correlation between the two measures. Top 10 nearest articles to a domain tend to have a higher margin.
 
 # Model stability
 
