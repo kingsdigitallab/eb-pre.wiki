@@ -105,20 +105,26 @@ The variations will have an effect on the classification itself. The order of th
 
 ## (M) How reliable is the classification if the model construction is stochastic?
 
+**NOTE: analysis below is provisional and needs review**.
+
 The first table shows the number of entries classified by domain before and after retraining the embedding model. The method (code) and the source data are exactly the same between the two classification; the only variation are the embeddings due to the stochasticity of the training (i.e. "stochastic effect").
 
-<img width="631" height="251" alt="image" src="https://github.com/user-attachments/assets/3755e925-7eba-4e4f-ab20-95d8ba4284cc" />
+<img width="631" height="251" alt="image" src="https://github.com/user-attachments/assets/1702679c-ef13-45a4-960e-4a7eb8fa2669" />
 
-TODO: explain
+Overall 4% of entries are reassigned to another primary domain. The least affected domain (i.e. more stable) in this test is natural_science (1.5%) and the most (i.e. more volatile) is fine_arts (6.6%).
 
 The second table shows the number entries, among the N nearest to their closest domain in the first model that are a) no longer in the top N (after retraining); then b) assigned to a different domain (after retraining).
 
 <img width="641" height="203" alt="image" src="https://github.com/user-attachments/assets/c6cc912b-9d87-4406-8be1-4f05e80f4161" />
 
-TODO: explain
+To understand the first row, consider the top 10 entries for the 8 domains, that is 80 entries. 24 of which are no longer in the top 10 after reclassification (that's 30%). And none of them have been assigned to a different domain after reclassification. That means that among the top 10, there is 100% stability against the stochastic effect. That drops to 98% among the top 100, and 90% among the top 1000. On average, when measuring the lexical diversity over the top 1000 entries for a domain, there's a 10% error due to the stochastic effect.
 
-The third table is a break down per domain
+(TODO: understand why the 17% variance in that table for 10000 entries differ from the 4.2% difference overall in the previous table)
+
+The third table is a break down per domain.
 
 <img width="471" height="354" alt="image" src="https://github.com/user-attachments/assets/b7fcebee-3370-485e-acc5-3ea9b5313e02" />
 
-TODO: explain
+Looking at the number of top 1000 entries that get a different domain, the variance is quite strong compare the average. The worst affected in this test is theology with 261 entries out of 1000 (26%) being reclassified to another domain. Whereas only 1 entry in useful_art swings to another domain.
+
+The proportions per domain differ widely when looking at the variations for the top 10000 entries.
