@@ -123,7 +123,7 @@ The third table is a break down per domain.
 
 <img width="471" height="354" alt="image" src="https://github.com/user-attachments/assets/b7fcebee-3370-485e-acc5-3ea9b5313e02" />
 
-Looking at the number of top 1000 entries that get a different domain, the variance is quite strong compared to the average. The worst affected in this test is theology with 261 entries out of 1000 (26%) being reclassified to another domain. Whereas only 1 entry in useful_art swings to another domain. However according to the first table, the size of useful_art has grown by 218 entries. So that domain has attracted 219 entries from other domains and lost one entry.
+Looking at the number of top 1000 entries that get a different domain, the variance is quite strong compared to the average. The worst affected in this test is theology with 261 entries out of 1000 (26%) being reclassified to another domain. Whereas only 1 entry in useful_art swings to another domain.
 
-The distribution of the variance per domain differ widely when looking at the top 10000 entries where useful_arts haemorrhages the most entries (766) to other domains although as a percentage this represents 7.6% (TODO: check why that differs from the 17% figure at the bottom of the previous table).
+The distribution of the variance per domain differs widely when looking at the top 10000 entries where useful_arts haemorrhages the most entries (766) to other domains although as a percentage this represents 7.6% (TODO: check why this peak isn't higher than the average 17% figure across all domains in the previous table???).
 
