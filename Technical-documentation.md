@@ -167,3 +167,8 @@ The chart and stats above confirm that correlation.
 
 <img width="403" height="290" alt="image" src="https://github.com/user-attachments/assets/cf61aeb4-dad1-4675-8e0d-5947985c5c7c" />
 
+<img width="745" height="363" alt="image" src="https://github.com/user-attachments/assets/d166bc73-4da6-421f-b386-f06d8a78f150" />
+
+This last visualisation and the table indicate that a good threshold could be around 20% margin to guarantee 90% stability (11590), or 30% to guarantee 95% (8359 entries), or 50% to guarantee 99% stability (3205 entries).
+
+(Q: The charts and data intuitively seem to indicate a strong correlation. But according to Spearman measure, this is moderate and not stronger than the correlation with the similarity. If true focusing on margin to select entries is no better than the top-N neighbours...)
