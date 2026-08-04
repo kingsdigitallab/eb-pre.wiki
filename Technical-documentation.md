@@ -30,7 +30,7 @@ What about -1.0? This can be interpreted as related but in a complete opposite s
 
 Some entries among the 21118 in the 7th edition drop out of the embedding and classification process. This happens in three places:
 1. 279 are not used to train the model as they contain 10 characters or fewer; example DECURY [7:7:666], [XML](https://raw.githubusercontent.com/TU-plogan/kp-editions/main/eb07/XML/d7/kp-eb0707-066601-5930.xml) but [no TXT](https://raw.githubusercontent.com/TU-plogan/kp-editions/main/eb07/TXT/d7/kp-eb0707-066601-5930.txt).
-2. 51 overwrite other entries with the same title in the model (this is possibly an issue with the source dataset)
+2. 51 overwrite other entries with the same title in the model (this is possibly an issue with the source dataset; [see full list](https://github.com/kingsdigitallab/eb-pre/issues/1))
 3. 262 don't figure within the top 10,000 nearest neighbours of any domain and are therefore assumed non-relevant to the classification (although the cut-off and associated assumption have not been verified empirically); the cut-off was also introduced for optimisation purposes (i.e. speed of classification and size of intermediary models).
 
 Should all entries get assigned a primary domain? Perhaps not when they are semantically too remote to any domain, or when the margin with second closest domain is too small. (See discussion about margin lower down this document). The problem is where and how to draw a line.
