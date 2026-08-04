@@ -29,7 +29,7 @@ What about -1.0? This can be interpreted as related but in a complete opposite s
 ## Do all entries get assigned a domain?
 
 Some entries among the 21118 in the 7th edition drop out of the embedding and classification process. This happens in three places:
-1. 279 are not used to train the model as they contain 10 characters or fewer
+1. 279 are not used to train the model as they contain 10 characters or fewer; example DECURY [7:7:666], [XML](https://raw.githubusercontent.com/TU-plogan/kp-editions/main/eb07/XML/d7/kp-eb0707-066601-5930.xml) but [no TXT](https://raw.githubusercontent.com/TU-plogan/kp-editions/main/eb07/TXT/d7/kp-eb0707-066601-5930.txt).
 2. 51 overwrite other entries with the same title in the model (this is possibly an issue with the source dataset)
 3. 262 don't figure within the top 10,000 nearest neighbours of any domain and are therefore assumed non-relevant to the classification (although the cut-off and associated assumption have not been verified empirically); the cut-off was also introduced for optimisation purposes (i.e. speed of classification and size of intermediary models).
 
