@@ -135,7 +135,7 @@ The first table shows the number of entries under the primary domains before and
 
 <img width="701" height="231" alt="image" src="https://github.com/user-attachments/assets/e76ffe70-f590-4448-8ffe-806827876d93" />
 
-It's important to understand that the differences above are only the lower bound of the noise introduced by the stochastic effect. For instance a 3% difference in the size of the civil_history domain hides the movement of the underlying entries. Say, if 500 civil_history entries got reclassified as something else and 400 other domain entries get reclassified as civil_history, the fluctuation in size would only by 100 (500-400). The following tables take that sort of entry movement into account.
+It's important to understand that the differences above are only the lower bound of the noise introduced by the stochastic effect. For instance a 3% difference in the size of the civil_history domain hides the movement of the underlying entries. Say, if 500 civil_history entries got reclassified as something else and 400 other domain entries get reclassified as civil_history, the fluctuation in size would only be 100 (500-400). The following tables take that sort of entry movement into account.
 
 The second table shows the number entries, among the N nearest to their closest domain in the first model that are a) no longer in the top N (after retraining); then b) assigned to a different domain (after retraining).
 
