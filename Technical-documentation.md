@@ -59,7 +59,7 @@ It's also interesting to note that despite the similarity scores with domains be
 
 ## Is there a pattern in the distribution of the entries wrt to their domains
 
-See this [analytical notebook](https://github.com/kingsdigitallab/eb-pre/blob/main/notebooks/domain_closeness.ipynb) for some investigation of the notion of "margin" which is how much closer, relatively, and entry is to its nearest domain compared to its second nearest. 
+See this [analytical notebook](https://github.com/kingsdigitallab/eb-pre/blob/main/notebooks/domain_closeness.ipynb) for some investigation of the notion of "margin" which is how much closer, relatively, an entry is to its nearest domain compared to its second nearest. 
 
 A high margin could be interpreted as confidence indicator in the single domain assigned to an entry.
 
