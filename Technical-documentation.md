@@ -63,7 +63,7 @@ See this [analytical notebook](https://github.com/kingsdigitallab/eb-pre/blob/ma
 
 A high margin could be interpreted as confidence indicator in the single domain assigned to an entry.
 
-Whereas entries with a low margin are could plausibly have been assigned to the second domain. 
+Whereas entries with a low margin could plausibly have been assigned to the second domain. 
 
 More importantly the classification of entries with a low margin is more susceptible to change when a model is retrained. That's the area on the right of the following chart. 
 
